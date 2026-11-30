@@ -2,7 +2,17 @@
 
 API REST desenvolvida em Python com FastAPI para gerenciamento de unidades, produtos, estoque, pedidos e pagamentos simulados da rede Raízes do Nordeste.
 
-## 1. Tecnologias utilizadas
+## 1. API publicada
+
+A API está hospedada publicamente no Render e pode ser acessada pelos seguintes endereços:
+
+- **API:** https://raizes-nordeste-api-tp8x.onrender.com/
+- **Swagger:** https://raizes-nordeste-api-tp8x.onrender.com/docs
+- **ReDoc:** https://raizes-nordeste-api-tp8x.onrender.com/redoc
+
+**Observação:** a aplicação utiliza o plano gratuito do Render, que pode suspender temporariamente o serviço após períodos de inatividade. O primeiro acesso após a suspensão pode apresentar um tempo maior de resposta.
+
+## 2. Tecnologias utilizadas
 
 - Python
 - FastAPI
@@ -17,20 +27,20 @@ API REST desenvolvida em Python com FastAPI para gerenciamento de unidades, prod
 
 As dependências e versões estão especificadas em `requirements.txt`.
 
-## 2. Requisitos
+## 3. Requisitos
 
 - Python instalado.
 - Git instalado.
 - Terminal PowerShell ou equivalente.
 
-## 3. Clonar o repositório
+## 4. Clonar o repositório
 
 ```bash
 git clone https://github.com/BrunaFreitas-Dev/raizes-nordeste-api.git
 cd raizes-nordeste-api
 ```
 
-## 4. Criar e ativar o ambiente virtual
+## 5. Criar e ativar o ambiente virtual
 
 No Windows (PowerShell):
 
@@ -39,14 +49,14 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
-## 5. Instalar as dependências
+## 6. Instalar as dependências
 
 ```powershell
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-## 6. Configurar as variáveis de ambiente
+## 7. Configurar as variáveis de ambiente
 
 Crie uma cópia do arquivo `.env.example` com o nome `.env`.
 
@@ -76,7 +86,7 @@ Descrição:
 
 A chave secreta deve ser substituída por um valor seguro. Não compartilhe o arquivo `.env`.
 
-## 7. Criar e atualizar o banco de dados
+## 8. Criar e atualizar o banco de dados
 
 Execute as migrações:
 
@@ -84,7 +94,7 @@ Execute as migrações:
 python -m alembic upgrade head
 ```
 
-## 8. Popular o banco com dados iniciais
+## 9. Popular o banco com dados iniciais
 
 Execute:
 
@@ -112,7 +122,7 @@ A senha inicial dos usuários criados pelo seed é:
 
 Os usuários são destinados aos testes dos diferentes perfis e permissões da API.
 
-## 9. Executar a aplicação
+## 10. Executar a aplicação localmente
 
 Inicie o servidor:
 
@@ -120,7 +130,7 @@ Inicie o servidor:
 uvicorn main:app --reload
 ```
 
-A API ficará disponível em:
+A API ficará disponível localmente em:
 
 - API: http://127.0.0.1:8000
 - Swagger: http://127.0.0.1:8000/docs
@@ -128,7 +138,9 @@ A API ficará disponível em:
 
 O endpoint raiz pode ser acessado em `GET /`.
 
-## 10. Principais grupos de endpoints
+Para acessar a versão publicada, utilize os endereços apresentados na seção 1.
+
+## 11. Principais grupos de endpoints
 
 | Grupo | Prefixo | Funcionalidade |
 |---|---|---|
@@ -139,7 +151,7 @@ O endpoint raiz pode ser acessado em `GET /`.
 
 A documentação interativa do Swagger apresenta os métodos, parâmetros, schemas e respostas disponíveis.
 
-## 11. Autenticação
+## 12. Autenticação
 
 A autenticação utiliza JWT (JSON Web Token).
 
@@ -154,13 +166,13 @@ No Swagger, clique em **Authorize** e informe as credenciais conforme o mecanism
 
 Os endpoints protegidos exigem autenticação e respeitam as permissões de cada perfil.
 
-## 12. Pagamentos
+## 13. Pagamentos
 
 O projeto utiliza pagamento simulado (`MOCK`), sem integração com instituições financeiras ou processamento de transações reais.
 
 O fluxo permite simular resultados de pagamento aprovado ou recusado, além de registrar tentativas e atualizar o status do pedido conforme as regras implementadas.
 
-## 13. Executar os testes automatizados
+## 14. Executar os testes automatizados
 
 Com o ambiente virtual ativado, execute:
 
@@ -181,7 +193,9 @@ Os testes automatizados verificam funcionalidades como:
 - Atualização de status.
 - Regras de acesso e validações.
 
-## 14. Testes de integração com Postman
+Na validação do projeto, foram executados **76 testes automatizados, todos aprovados**.
+
+## 15. Testes de integração com Postman
 
 O projeto disponibiliza uma coleção do Postman para testar os endpoints e os principais fluxos da API.
 
@@ -214,7 +228,13 @@ Para execução local, utilize:
 http://127.0.0.1:8000
 ```
 
-Mantenha a aplicação em execução durante os testes.
+Para execução pela API publicada, utilize:
+
+```text
+https://raizes-nordeste-api-tp8x.onrender.com
+```
+
+Mantenha a aplicação em execução durante os testes locais. Na versão publicada, considere o tempo de inicialização do serviço gratuito do Render.
 
 ### Executar os cenários
 
@@ -235,7 +255,7 @@ Os scripts de teste utilizam variáveis da coleção para armazenar automaticame
 
 A execução dos cenários depende da disponibilidade do banco de dados, dos dados iniciais e da API em funcionamento.
 
-## 15. Estrutura do projeto
+## 16. Estrutura do projeto
 
 ```text
 raizes-nordeste-api/
@@ -248,6 +268,9 @@ raizes-nordeste-api/
 │   ├── application/
 │   ├── domain/
 │   └── infrastructure/
+│
+├── anexos/
+│   └── imagens/
 │
 ├── postman/
 │
@@ -268,15 +291,19 @@ A aplicação está organizada em camadas:
 - **Domain:** enums e conceitos do domínio.
 - **Infrastructure:** banco de dados, modelos, autenticação e seed.
 
-## 16. Repositório
+A pasta `anexos/imagens/` contém as imagens complementares utilizadas no relatório do projeto.
+
+## 17. Repositório
 
 GitHub:
 
 https://github.com/BrunaFreitas-Dev/raizes-nordeste-api
 
-## 17. Observações
+## 18. Observações
 
-- O banco SQLite é criado localmente conforme a configuração de conexão.
+- O banco SQLite local é criado conforme a configuração de conexão.
+- Na hospedagem gratuita do Render, o armazenamento local não é persistente. O banco SQLite pode ser recriado após reinicializações ou novas implantações.
+- A inicialização da aplicação hospedada executa as migrações e o seed para preparar o banco de dados.
 - O arquivo `.env` não deve ser enviado ao repositório.
 - Arquivos de banco de dados locais (`*.db`) são ignorados pelo Git.
 - Os pagamentos são simulados e não representam transações financeiras reais.
